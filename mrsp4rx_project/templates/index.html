@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>[Onboarding] – MCM Form – Transform Forever</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <div class="brand-title">
+      <span class="brand-femly">Elite Diet Care</span>
+      <span class="brand-dash"> — </span>
+      <span class="brand-mcm">MCM</span>
+    </div>
+    <div class="draft-controls">
+      <span class="draft-status">
+        <span class="draft-dot"></span>
+        Draft loaded
+      </span>
+      <button type="button" class="save-draft-btn" id="saveDraftBtn">
+        <span class="save-icon">💾</span> Save Draft
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<!-- PROGRESS (moved inside form to stick with it while scrolling) -->
+
+<!-- MAIN FORM -->
+<div class="form-container" id="formContainer">
+
+  <div class="progress-bar-wrapper">
+    <div class="progress-meta">
+      <span class="section-label" id="sectionLabel">Section 1 of 12</span>
+      <span class="progress-pct" id="progressPct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="section-tabs" id="sectionTabs">
+      <button class="tab-pill active" data-section="0">Contact</button>
+      <button class="tab-pill" data-section="1">About You</button>
+      <button class="tab-pill" data-section="2">Medical</button>
+      <button class="tab-pill" data-section="3">Menstrual</button>
+      <button class="tab-pill" data-section="4">Symptoms</button>
+      <button class="tab-pill" data-section="5">Diet</button>
+      <button class="tab-pill" data-section="6">Cravings</button>
+      <button class="tab-pill" data-section="7">Goals</button>
+      <button class="tab-pill" data-section="8">Sleep</button>
+      <button class="tab-pill" data-section="9">Mental</button>
+      <button class="tab-pill" data-section="10">Workout</button>
+      <button class="tab-pill" data-section="11">Photos</button>
+    </div>
+  </div>
+
+  <form action="/consultation" method="POST" enctype="multipart/form-data" id="mainForm" novalidate>
+
+    <!-- NOTICE BANNER -->
+    <div class="notice-banner">
+      <span class="notice-icon">🌿</span>
+      <div class="notice-text">
+        <strong>Take your time with this form</strong>
+        <p>Your detailed assessment is very important for us to support your health effectively — every answer helps us personalise your care.</p>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 1: CONTACT ========== -->
+    <div class="form-section active" data-step="0">
+      <div class="section-header">
+        <div class="section-label-small">SECTION 1 OF 9</div>
+        <h2 class="section-title">Contact &amp; Identity</h2>
+        <p class="section-subtitle">Your basic details help us set up your profile.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Full Name <span class="req">*</span></label>
+        <input type="text" name="full_name" class="field-input" placeholder="e.g. Priya Sharma" required />
+        <span class="field-error">Please enter your full name</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Email ID <span class="req">*</span></label>
+        <input type="email" name="email" class="field-input" placeholder="you@email.com" required />
+        <span class="field-error">Please enter a valid email address</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Phone / WhatsApp Number <span class="req">*</span></label>
+        <div class="phone-row">
+          <select name="phone_country" class="field-select phone-country">
+            <option value="+91">🇮🇳 +91</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+61">🇦🇺 +61</option>
+            <option value="+971">🇦🇪 +971</option>
+            <option value="+65">🇸🇬 +65</option>
+            <option value="+60">🇲🇾 +60</option>
+            <option value="+974">🇶🇦 +974</option>
+            <option value="+966">🇸🇦 +966</option>
+            <option value="+1-CA">🇨🇦 +1</option>
+          </select>
+          <input type="tel" name="phone" class="field-input phone-number" placeholder="9876543210" required />
+        </div>
+        <span class="field-hint">India: 10 digits starting with 6–9</span>
+        <span class="field-error">Please enter your phone number</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Address Line 1 <span class="req">*</span></label>
+        <input type="text" name="address1" class="field-input" placeholder="Flat/House no., Street, Area" required />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Address Line 2 <span class="req">*</span></label>
+        <input type="text" name="address2" class="field-input" placeholder="Landmark, Colony, Nearby landmark" required />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Pincode <span class="req">*</span></label>
+        <div class="pincode-row">
+          <input type="text" name="pincode" class="field-input pincode-input" placeholder="e.g. 400001" maxlength="6" required />
+        </div>
+        <a href="#" class="link-manual" onclick="return false">Can't find your pincode? Enter manually</a>
+      </div>
+
+      <div class="field-group hidden" id="pincodeExtras">
+        <label class="field-label">State <span class="req">*</span></label>
+        <select name="state" id="stateSelect" class="field-select" required>
+          <option value="">Select State</option>
+          <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option>
+          <option>Bihar</option><option>Chhattisgarh</option><option>Goa</option>
+          <option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option>
+          <option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
+          <option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option>
+          <option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option>
+          <option>Odisha</option><option>Punjab</option><option>Rajasthan</option>
+          <option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option>
+          <option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option>
+          <option>West Bengal</option><option>Delhi</option><option>Chandigarh</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field-group hidden" id="cityField">
+        <label class="field-label">City / District</label>
+        <input type="text" id="cityInput" name="city" class="field-input" placeholder="City / District" />
+      </div>
+    </div>
+
+    <!-- ========== SECTION 2: ABOUT YOU ========== -->
+    <div class="form-section" data-step="1">
+      <div class="section-header">
+        <div class="section-label-small">SECTION 2 OF 9</div>
+        <h2 class="section-title">About You</h2>
+        <p class="section-subtitle">Help us personalise your program to your body.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Date of Birth <span class="req">*</span></label>
+        <div class="dob-row">
+          <select name="dob_year" class="field-select" required>
+            <option value="">Year</option>
+            <script>for(let y=2010;y>=1940;y--) document.write(`<option>${y}</option>`);</script>
+          </select>
+          <select name="dob_month" class="field-select" required>
+            <option value="">Month</option>
+            <option>January</option><option>February</option><option>March</option>
+            <option>April</option><option>May</option><option>June</option>
+            <option>July</option><option>August</option><option>September</option>
+            <option>October</option><option>November</option><option>December</option>
+          </select>
+          <select name="dob_date" class="field-select" required>
+            <option value="">Date</option>
+            <script>for(let d=1;d<=31;d++) document.write(`<option>${d}</option>`);</script>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Gender <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-card"><input type="radio" name="gender" value="female" required /><span>Female</span></label>
+          <label class="radio-card"><input type="radio" name="gender" value="male" /><span>Male</span></label>
+          <label class="radio-card"><input type="radio" name="gender" value="prefer_not" /><span>Prefer not to say</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Height <span class="req">*</span></label>
+        <select name="height" class="field-select" required>
+          <option value="">Select height</option>
+          <option>130 cm</option><option>135 cm</option><option>140 cm</option><option>145 cm</option>
+          <option>148 cm</option><option>150 cm</option><option>152 cm</option><option>155 cm</option>
+          <option>157 cm</option><option>160 cm</option><option>162 cm</option><option>165 cm</option>
+          <option>167 cm</option><option>168 cm</option><option>170 cm</option><option>172 cm</option>
+          <option>175 cm</option><option>177 cm</option><option>180 cm</option><option>182 cm</option>
+          <option>185 cm</option><option>190 cm</option><option>195 cm</option><option>200 cm</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Current Weight <span class="req">*</span></label>
+        <div class="unit-input-row">
+          <input type="number" name="current_weight" class="field-input" placeholder="e.g. 65" min="30" max="200" required />
+          <span class="unit-label">in kg</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Target Weight <span class="req">*</span></label>
+        <div class="unit-input-row">
+          <input type="number" name="target_weight" class="field-input" placeholder="e.g. 55" min="30" max="200" required />
+          <span class="unit-label">in kg</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Profession <span class="req">*</span></label>
+        <select name="profession" class="field-select" required>
+          <option value="">Select profession</option>
+          <option>Student</option><option>Homemaker</option><option>Desk Job / Office</option>
+          <option>Field Job</option><option>Business / Self-employed</option><option>Healthcare Professional</option>
+          <option>Teacher / Educator</option><option>IT / Tech</option><option>Finance / Banking</option>
+          <option>Creative / Media</option><option>Government / Defence</option><option>Retail / Sales</option>
+          <option>Other</option>
+        </select>
+        <div class="specify-row hidden" id="professionOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="profession_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Support at home for health goals? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-card"><input type="radio" name="home_support" value="yes" required /><span>Yes — family is supportive</span></label>
+          <label class="radio-card"><input type="radio" name="home_support" value="no" /><span>No — I manage alone</span></label>
+          <label class="radio-card"><input type="radio" name="home_support" value="mixed" /><span>Mixed</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 3: MEDICAL ========== -->
+    <div class="form-section" data-step="2">
+      <div class="section-header">
+        <div class="section-label-small">SECTION 3 OF 9</div>
+        <h2 class="section-title">Medical &amp; Health</h2>
+        <p class="section-subtitle">This helps your dietitian personalise your plan safely.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Current Medical Conditions <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="conditions" value="none" /><span>None</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="diabetes" /><span>Diabetes</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="high_bp" /><span>High BP</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="low_bp" /><span>Low BP</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="pcos" /><span>PCOS/PCOD</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="thyroid" /><span>Thyroid</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="cholesterol" /><span>Cholesterol</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="heart" /><span>Heart Disease</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="fatty_liver" /><span>Fatty Liver</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="gerd" /><span>GERD / Acidity</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="kidney" /><span>Kidney Issues</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="irregular_periods" /><span>Irregular Periods</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="hormonal" /><span>Hormonal Imbalance</span></label>
+          <label class="chip"><input type="checkbox" name="conditions" value="other" class="trigger-other" data-target="conditionsOther" /><span>Other</span></label>
+        </div>
+        <div class="specify-row hidden" id="conditionsOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="conditions_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Current Medications <span class="req">*</span></label>
+        <div class="tag-input-wrap">
+          <div class="tag-list" id="medicationTags"></div>
+          <input type="text" class="tag-input" id="medicationInput" placeholder="type &amp; press Enter" />
+          <input type="hidden" name="medications" id="medicationsHidden" />
+        </div>
+        <span class="field-hint">Common: Metformin / Thyroid meds / BP meds / Vitamins / Contraceptives / None</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Current Supplements <span class="req">*</span></label>
+        <div class="tag-input-wrap">
+          <div class="tag-list" id="supplementTags"></div>
+          <input type="text" class="tag-input" id="supplementInput" placeholder="type &amp; press Enter" />
+          <input type="hidden" name="supplements" id="supplementsHidden" />
+        </div>
+        <span class="field-hint">e.g. Vitamin D3 / Omega 3 / Magnesium / Collagen / Protein powder / None</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Specialist visited in the last 2 years? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="specialist" value="none" /><span>None</span></label>
+          <label class="chip"><input type="checkbox" name="specialist" value="endocrinologist" /><span>Endocrinologist</span></label>
+          <label class="chip"><input type="checkbox" name="specialist" value="gynaecologist" /><span>Gynaecologist</span></label>
+          <label class="chip"><input type="checkbox" name="specialist" value="cardiologist" /><span>Cardiologist</span></label>
+          <label class="chip"><input type="checkbox" name="specialist" value="nutritionist" /><span>Nutritionist / Dietitian</span></label>
+          <label class="chip"><input type="checkbox" name="specialist" value="other" class="trigger-other" data-target="specialistOther" /><span>Other</span></label>
+        </div>
+        <div class="specify-row hidden" id="specialistOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="specialist_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+
+      <div class="field-group" id="specialistTimeGroup">
+        <label class="field-label">When was your last specialist visit?</label>
+        <div class="radio-group">
+          <label class="radio-card"><input type="radio" name="specialist_when" value="3mo" /><span>Within 3 months</span></label>
+          <label class="radio-card"><input type="radio" name="specialist_when" value="3-6mo" /><span>3–6 months ago</span></label>
+          <label class="radio-card"><input type="radio" name="specialist_when" value="6-12mo" /><span>6–12 months ago</span></label>
+          <label class="radio-card"><input type="radio" name="specialist_when" value="1-2yr" /><span>1–2 years ago</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Food Allergies or Intolerances <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="allergies" value="none" /><span>None</span></label>
+          <label class="chip"><input type="checkbox" name="allergies" value="dairy" /><span>Dairy</span></label>
+          <label class="chip"><input type="checkbox" name="allergies" value="gluten" /><span>Gluten</span></label>
+          <label class="chip"><input type="checkbox" name="allergies" value="nuts" /><span>Nuts</span></label>
+          <label class="chip"><input type="checkbox" name="allergies" value="soy" /><span>Soy</span></label>
+          <label class="chip"><input type="checkbox" name="allergies" value="eggs" /><span>Eggs</span></label>
+          <label class="chip"><input type="checkbox" name="allergies" value="shellfish" /><span>Shellfish</span></label>
+          <label class="chip"><input type="checkbox" name="allergies" value="other" class="trigger-other" data-target="allergiesOther" /><span>Other</span></label>
+        </div>
+        <div class="specify-row hidden" id="allergiesOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="allergies_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Skin &amp; Hair Concerns <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="skin_hair" value="none" /><span>None</span></label>
+          <label class="chip"><input type="checkbox" name="skin_hair" value="acne" /><span>Acne</span></label>
+          <label class="chip"><input type="checkbox" name="skin_hair" value="hair_loss" /><span>Hair Loss</span></label>
+          <label class="chip"><input type="checkbox" name="skin_hair" value="pigmentation" /><span>Pigmentation</span></label>
+          <label class="chip"><input type="checkbox" name="skin_hair" value="facial_hair" /><span>Facial Hair</span></label>
+          <label class="chip"><input type="checkbox" name="skin_hair" value="bloating" /><span>Bloating</span></label>
+          <label class="chip"><input type="checkbox" name="skin_hair" value="dry_skin" /><span>Dry Skin</span></label>
+          <label class="chip"><input type="checkbox" name="skin_hair" value="other" class="trigger-other" data-target="skinHairOther" /><span>Other</span></label>
+        </div>
+        <div class="specify-row hidden" id="skinHairOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="skin_hair_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Past Medical Conditions <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="past_conditions" value="none" /><span>None</span></label>
+          <label class="chip"><input type="checkbox" name="past_conditions" value="eating_disorder" /><span>Eating Disorder</span></label>
+          <label class="chip"><input type="checkbox" name="past_conditions" value="surgery" /><span>Surgery</span></label>
+          <label class="chip"><input type="checkbox" name="past_conditions" value="injury" /><span>Injury</span></label>
+          <label class="chip"><input type="checkbox" name="past_conditions" value="chronic" /><span>Chronic Illness</span></label>
+          <label class="chip"><input type="checkbox" name="past_conditions" value="other" class="trigger-other" data-target="pastCondOther" /><span>Other</span></label>
+        </div>
+        <div class="specify-row hidden" id="pastCondOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="past_conditions_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Hereditary / Genetic Conditions <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="hereditary" value="none" /><span>None</span></label>
+          <label class="chip"><input type="checkbox" name="hereditary" value="obesity" /><span>Obesity</span></label>
+          <label class="chip"><input type="checkbox" name="hereditary" value="diabetes" /><span>Diabetes</span></label>
+          <label class="chip"><input type="checkbox" name="hereditary" value="heart" /><span>Heart Disease</span></label>
+          <label class="chip"><input type="checkbox" name="hereditary" value="cancer" /><span>Cancer</span></label>
+          <label class="chip"><input type="checkbox" name="hereditary" value="hypertension" /><span>Hypertension</span></label>
+          <label class="chip"><input type="checkbox" name="hereditary" value="thyroid" /><span>Thyroid</span></label>
+          <label class="chip"><input type="checkbox" name="hereditary" value="other" class="trigger-other" data-target="hereditaryOther" /><span>Other</span></label>
+        </div>
+        <div class="specify-row hidden" id="hereditaryOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="hereditary_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Blood Test Reports <span class="req">*</span></label>
+        <div class="upload-box" id="bloodTestUploadBox">
+          <div class="upload-badge">📎 Required for MCM program</div>
+          <div class="upload-icon">🔬</div>
+          <div class="upload-text">
+            <span>CBC, Thyroid, HbA1c, Lipid — </span>
+            <label class="browse-link" for="bloodTestFile">browse files</label>
+          </div>
+          <div class="upload-formats">PDF, JPG, PNG</div>
+          <input type="file" id="bloodTestFile" name="blood_reports" accept=".pdf,.jpg,.jpeg,.png" multiple class="file-hidden" />
+          <div class="upload-preview" id="bloodTestPreview"></div>
+        </div>
+        <span class="field-error">Please upload at least one blood test report</span>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 4: MENSTRUAL ========== -->
+    <div class="form-section" data-step="3">
+      <div class="section-header">
+        <div class="section-label-small">SECTION 4 OF 9</div>
+        <h2 class="section-title">Menstrual &amp; Hormonal</h2>
+        <p class="section-subtitle">This helps us understand your hormonal picture more deeply.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Menstrual Cycle Status <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="cycle_status" value="regular" required /><span>Regular</span></label>
+          <label class="chip"><input type="radio" name="cycle_status" value="irregular" /><span>Irregular</span></label>
+          <label class="chip"><input type="radio" name="cycle_status" value="skipped" /><span>Skipped / Absent</span></label>
+          <label class="chip"><input type="radio" name="cycle_status" value="hormonal_bc" /><span>On Hormonal BC</span></label>
+          <label class="chip"><input type="radio" name="cycle_status" value="post_menopausal" /><span>Post-menopausal</span></label>
+          <label class="chip"><input type="radio" name="cycle_status" value="na" /><span>N/A (Male)</span></label>
+        </div>
+      </div>
+
+      <div class="field-group" id="bcTypeGroup">
+        <label class="field-label">Type of Hormonal Birth Control</label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="bc_type" value="pill" /><span>💊 Pill</span></label>
+          <label class="chip"><input type="radio" name="bc_type" value="iud" /><span>IUD</span></label>
+          <label class="chip"><input type="radio" name="bc_type" value="injection" /><span>Injection</span></label>
+          <label class="chip"><input type="radio" name="bc_type" value="patch" /><span>Patch</span></label>
+          <label class="chip"><input type="radio" name="bc_type" value="implant" /><span>Implant</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Cycle Length</label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="cycle_length" value="under21" /><span>Under 21 days</span></label>
+          <label class="chip"><input type="radio" name="cycle_length" value="21-35" /><span>21–35 days</span></label>
+          <label class="chip"><input type="radio" name="cycle_length" value="over35" /><span>Over 35 days</span></label>
+          <label class="chip"><input type="radio" name="cycle_length" value="irregular" /><span>Irregular</span></label>
+          <label class="chip"><input type="radio" name="cycle_length" value="na" /><span>N/A</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Period Duration</label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="period_duration" value="1-3" /><span>1–3 days</span></label>
+          <label class="chip"><input type="radio" name="period_duration" value="4-5" /><span>4–5 days</span></label>
+          <label class="chip"><input type="radio" name="period_duration" value="6-7" /><span>6–7 days</span></label>
+          <label class="chip"><input type="radio" name="period_duration" value="7plus" /><span>7+ days</span></label>
+          <label class="chip"><input type="radio" name="period_duration" value="na" /><span>N/A</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Pain Level During Period</label>
+        <div class="scale-group">
+          <label class="scale-item"><input type="radio" name="pain_level" value="1" /><span class="scale-num">1</span><span class="scale-desc">None</span></label>
+          <label class="scale-item"><input type="radio" name="pain_level" value="2" /><span class="scale-num">2</span><span class="scale-desc">Mild</span></label>
+          <label class="scale-item"><input type="radio" name="pain_level" value="3" /><span class="scale-num">3</span><span class="scale-desc">Moderate</span></label>
+          <label class="scale-item"><input type="radio" name="pain_level" value="4" /><span class="scale-num">4</span><span class="scale-desc">Severe</span></label>
+          <label class="scale-item"><input type="radio" name="pain_level" value="5" /><span class="scale-num">5</span><span class="scale-desc">Debilitating</span></label>
+          <label class="scale-item"><input type="radio" name="pain_level" value="na" /><span class="scale-num">N/A</span><span class="scale-desc"></span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">PMS Symptoms <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="pms" value="none" /><span>None</span></label>
+          <label class="chip"><input type="checkbox" name="pms" value="bloating" /><span>Bloating</span></label>
+          <label class="chip"><input type="checkbox" name="pms" value="mood_swings" /><span>Mood Swings</span></label>
+          <label class="chip"><input type="checkbox" name="pms" value="cramps" /><span>Cramps</span></label>
+          <label class="chip"><input type="checkbox" name="pms" value="fatigue" /><span>Fatigue</span></label>
+          <label class="chip"><input type="checkbox" name="pms" value="headache" /><span>Headache</span></label>
+          <label class="chip"><input type="checkbox" name="pms" value="acne_flare" /><span>Acne Flare</span></label>
+          <label class="chip"><input type="checkbox" name="pms" value="food_cravings" /><span>Food Cravings</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Clotting or Heavy Flow? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="heavy_flow" value="yes" required /><span>Yes</span></label>
+          <label class="chip"><input type="radio" name="heavy_flow" value="no" /><span>No</span></label>
+          <label class="chip"><input type="radio" name="heavy_flow" value="sometimes" /><span>Sometimes</span></label>
+          <label class="chip"><input type="radio" name="heavy_flow" value="na" /><span>N/A</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 5: SYMPTOMS ========== -->
+    <div class="form-section" data-step="4">
+      <div class="section-header">
+        <div class="section-label-small">SECTION 5 OF 9</div>
+        <h2 class="section-title">Symptoms &amp; Daily Energy</h2>
+        <p class="section-subtitle">How your body feels on a typical day helps us plan more precisely.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Fatigue Frequency <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="fatigue_freq" value="daily" required /><span>Daily</span></label>
+          <label class="chip"><input type="radio" name="fatigue_freq" value="few_week" /><span>Few times/week</span></label>
+          <label class="chip"><input type="radio" name="fatigue_freq" value="rarely" /><span>Rarely</span></label>
+          <label class="chip"><input type="radio" name="fatigue_freq" value="never" /><span>Never</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Bloating Frequency <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="bloating_freq" value="daily" required /><span>Daily</span></label>
+          <label class="chip"><input type="radio" name="bloating_freq" value="few_week" /><span>Few times/week</span></label>
+          <label class="chip"><input type="radio" name="bloating_freq" value="rarely" /><span>Rarely</span></label>
+          <label class="chip"><input type="radio" name="bloating_freq" value="never" /><span>Never</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Brain Fog or Poor Concentration <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="brain_fog" value="daily" required /><span>Daily</span></label>
+          <label class="chip"><input type="radio" name="brain_fog" value="few_week" /><span>Few times/week</span></label>
+          <label class="chip"><input type="radio" name="brain_fog" value="rarely" /><span>Rarely</span></label>
+          <label class="chip"><input type="radio" name="brain_fog" value="never" /><span>Never</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Joint Pain or Body Stiffness <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="joint_pain" value="yes" required /><span>Yes</span></label>
+          <label class="chip"><input type="radio" name="joint_pain" value="no" /><span>No</span></label>
+          <label class="chip"><input type="radio" name="joint_pain" value="sometimes" /><span>Sometimes</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Energy Dip Time of Day <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="energy_dip" value="morning" required /><span>🌅 Morning</span></label>
+          <label class="chip"><input type="radio" name="energy_dip" value="afternoon" /><span>☀️ Afternoon</span></label>
+          <label class="chip"><input type="radio" name="energy_dip" value="evening" /><span>🌆 Evening</span></label>
+          <label class="chip"><input type="radio" name="energy_dip" value="no_pattern" /><span>No pattern</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 6: DIET ========== -->
+    <div class="form-section" data-step="5">
+      <div class="section-header">
+        <div class="section-label-small">SECTION 6 OF 9</div>
+        <h2 class="section-title">Diet &amp; Food Preferences</h2>
+        <p class="section-subtitle">We'll build your plan around foods you actually enjoy.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Diet Type <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="diet_type" value="vegetarian" required /><span>🥦 Vegetarian</span></label>
+          <label class="chip"><input type="radio" name="diet_type" value="non_veg" /><span>🍗 Non-Vegetarian</span></label>
+          <label class="chip"><input type="radio" name="diet_type" value="vegan" /><span>🌱 Vegan</span></label>
+          <label class="chip"><input type="radio" name="diet_type" value="jain" /><span>Jain</span></label>
+          <label class="chip"><input type="radio" name="diet_type" value="eggetarian" /><span>🥚 Eggetarian</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Cuisine Preference <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="cuisine" value="north_indian" /><span>North Indian</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="south_indian" /><span>South Indian</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="gujarati" /><span>Gujarati</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="bengali" /><span>Bengali</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="punjabi" /><span>Punjabi</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="maharashtrian" /><span>Maharashtrian</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="rajasthani" /><span>Rajasthani</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="tamil" /><span>Tamil</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="keralite" /><span>Keralite</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="andhra" /><span>Andhra</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="hyderabadi" /><span>Hyderabadi</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="continental" /><span>Continental</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="asian" /><span>Asian</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="mediterranean" /><span>Mediterranean</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="jain" /><span>Jain</span></label>
+          <label class="chip"><input type="checkbox" name="cuisine" value="other" class="trigger-other" data-target="cuisineOther" /><span>Other</span></label>
+        </div>
+        <div class="specify-row hidden" id="cuisineOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="cuisine_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Foods You Dislike <span class="req">*</span></label>
+        <div class="tag-input-wrap">
+          <div class="tag-list" id="dislikeTags"></div>
+          <input type="text" class="tag-input" id="dislikeInput" placeholder='type &amp; press Enter, or type "None"' />
+          <input type="hidden" name="foods_dislike" id="dislikeHidden" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Who Prepares Your Meals? <span class="req">*</span></label>
+        <select name="meal_prep" class="field-select" required>
+          <option value="">Select...</option>
+          <option>Self</option>
+          <option>Family member</option>
+          <option>Cook / Maid</option>
+          <option>Mix of above</option>
+          <option>Depends on day</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Eating Out Frequency <span class="req">*</span></label>
+        <select name="eating_out" class="field-select" required>
+          <option value="">Select...</option>
+          <option>Daily</option>
+          <option>3–4 times/week</option>
+          <option>1–2 times/week</option>
+          <option>Rarely</option>
+          <option>Never</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Daily Beverages <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="beverages" value="tea" /><span>☕ Tea</span></label>
+          <label class="chip"><input type="checkbox" name="beverages" value="coffee" /><span>☕ Coffee</span></label>
+          <label class="chip"><input type="checkbox" name="beverages" value="green_tea" /><span>🍵 Green Tea</span></label>
+          <label class="chip"><input type="checkbox" name="beverages" value="fresh_juice" /><span>🍊 Fresh Juice</span></label>
+          <label class="chip"><input type="checkbox" name="beverages" value="packaged_juice" /><span>Packaged Juice</span></label>
+          <label class="chip"><input type="checkbox" name="beverages" value="soft_drinks" /><span>🥤 Soft Drinks</span></label>
+          <label class="chip"><input type="checkbox" name="beverages" value="protein_shake" /><span>💪 Protein Shake</span></label>
+          <label class="chip"><input type="checkbox" name="beverages" value="other" class="trigger-other" data-target="beveragesOther" /><span>Other</span></label>
+        </div>
+        <div class="specify-row hidden" id="beveragesOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="beverages_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Daily Water Intake <span class="req">*</span></label>
+        <div class="water-slider-wrap">
+          <input type="range" name="water_intake" id="waterSlider" min="1" max="15" value="6" class="water-slider" />
+          <div class="water-value"><span id="waterValue">6</span> glasses</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">First Meal Time <span class="req">*</span></label>
+        <select name="first_meal" class="field-select" required>
+          <option value="">Select...</option>
+          <option>Before 6 AM</option><option>6:00 AM</option><option>6:30 AM</option>
+          <option>7:00 AM</option><option>7:30 AM</option><option>8:00 AM</option>
+          <option>8:30 AM</option><option>9:00 AM</option><option>9:30 AM</option>
+          <option>10:00 AM</option><option>10:30 AM</option><option>11:00 AM</option>
+          <option>11:30 AM</option><option>12:00 PM</option><option>After 12 PM</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Last Meal Time <span class="req">*</span></label>
+        <select name="last_meal" class="field-select" required>
+          <option value="">Select...</option>
+          <option>Before 6 PM</option><option>6:00 PM</option><option>6:30 PM</option>
+          <option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option>
+          <option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option>
+          <option>10:00 PM</option><option>After 10 PM</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Alcohol <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="alcohol" value="never" required /><span>Never</span></label>
+          <label class="chip"><input type="radio" name="alcohol" value="occasionally" /><span>Occasionally</span></label>
+          <label class="chip"><input type="radio" name="alcohol" value="regularly" /><span>Regularly</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Smoking <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="smoking" value="never" required /><span>Never</span></label>
+          <label class="chip"><input type="radio" name="smoking" value="occasionally" /><span>Occasionally</span></label>
+          <label class="chip"><input type="radio" name="smoking" value="regularly" /><span>Regularly</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Bowel Movements <span class="req">*</span></label>
+        <select name="bowel" class="field-select" required>
+          <option value="">Select...</option>
+          <option>Regular (daily)</option>
+          <option>Constipated</option>
+          <option>Loose</option>
+          <option>Irregular</option>
+          <option>Once in 2–3 days</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 7: CRAVINGS ========== -->
+    <div class="form-section" data-step="6">
+      <div class="section-header">
+        <div class="section-label-small">SECTION 7 OF 9</div>
+        <h2 class="section-title">Stress, Cravings &amp; Eating Patterns</h2>
+        <p class="section-subtitle">These patterns often drive weight gain more than food choices themselves.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Do you eat when stressed or bored? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="stress_eating" value="frequently" required /><span>Yes — frequently</span></label>
+          <label class="chip"><input type="radio" name="stress_eating" value="sometimes" /><span>Sometimes</span></label>
+          <label class="chip"><input type="radio" name="stress_eating" value="rarely" /><span>Rarely</span></label>
+          <label class="chip"><input type="radio" name="stress_eating" value="no" /><span>No</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Most Common Cravings <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="cravings" value="none" /><span>None</span></label>
+          <label class="chip"><input type="checkbox" name="cravings" value="sweet" /><span>🍬 Sweet</span></label>
+          <label class="chip"><input type="checkbox" name="cravings" value="salty" /><span>🧂 Salty</span></label>
+          <label class="chip"><input type="checkbox" name="cravings" value="oily" /><span>🍟 Oily / Fried</span></label>
+          <label class="chip"><input type="checkbox" name="cravings" value="carbs" /><span>🍞 Carbs / Bread</span></label>
+          <label class="chip"><input type="checkbox" name="cravings" value="chocolate" /><span>🍫 Chocolate</span></label>
+          <label class="chip"><input type="checkbox" name="cravings" value="chai" /><span>☕ Chai / Coffee</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Craving Peak Time <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="craving_peak" value="morning" required /><span>🌅 Morning</span></label>
+          <label class="chip"><input type="radio" name="craving_peak" value="afternoon" /><span>☀️ Afternoon</span></label>
+          <label class="chip"><input type="radio" name="craving_peak" value="evening" /><span>🌆 Evening</span></label>
+          <label class="chip"><input type="radio" name="craving_peak" value="post_dinner" /><span>🌙 Post-dinner</span></label>
+          <label class="chip"><input type="radio" name="craving_peak" value="no_pattern" /><span>No pattern</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Do you skip meals often? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="skip_meals" value="never" required /><span>Never</span></label>
+          <label class="chip"><input type="radio" name="skip_meals" value="sometimes" /><span>Sometimes</span></label>
+          <label class="chip"><input type="radio" name="skip_meals" value="regularly" /><span>Regularly</span></label>
+        </div>
+      </div>
+
+      <div class="field-group" id="skipMealTypeGroup">
+        <label class="field-label">Which meal do you most often skip?</label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="skip_meal_type" value="breakfast" /><span>Breakfast</span></label>
+          <label class="chip"><input type="radio" name="skip_meal_type" value="lunch" /><span>Lunch</span></label>
+          <label class="chip"><input type="radio" name="skip_meal_type" value="dinner" /><span>Dinner</span></label>
+          <label class="chip"><input type="radio" name="skip_meal_type" value="varies" /><span>Varies</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 8: GOALS ========== -->
+    <div class="form-section" data-step="7">
+      <div class="section-header">
+        <div class="section-label-small">SECTION 8 OF 9</div>
+        <h2 class="section-title">Goals &amp; Motivation</h2>
+        <p class="section-subtitle">Understanding your why helps us keep you on track.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Primary Goal <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="primary_goal" value="weight_loss" required /><span>⚖️ Weight Loss</span></label>
+          <label class="chip"><input type="radio" name="primary_goal" value="inch_loss" /><span>📏 Inch Loss</span></label>
+          <label class="chip"><input type="radio" name="primary_goal" value="strength" /><span>💪 Strength</span></label>
+          <label class="chip"><input type="radio" name="primary_goal" value="hormonal" /><span>🌸 Hormonal Balance</span></label>
+          <label class="chip"><input type="radio" name="primary_goal" value="energy" /><span>⚡ Energy Boost</span></label>
+          <label class="chip"><input type="radio" name="primary_goal" value="sleep" /><span>😴 Better Sleep</span></label>
+          <label class="chip"><input type="radio" name="primary_goal" value="confidence" /><span>✨ Confidence</span></label>
+          <label class="chip"><input type="radio" name="primary_goal" value="overall_health" /><span>🩺 Overall Health</span></label>
+          <label class="chip"><input type="radio" name="primary_goal" value="pcos" /><span>🌿 PCOS Management</span></label>
+          <label class="chip"><input type="radio" name="primary_goal" value="postpartum" /><span>👶 Postpartum Recovery</span></label>
+          <label class="chip"><input type="radio" name="primary_goal" value="flexibility" /><span>🧘 Flexibility</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">3 Things You Most Want to Change <span class="req">*</span></label>
+        <div class="chip-group multi-limit" data-limit="3">
+          <label class="chip"><input type="checkbox" name="change_goals" value="belly_fat" /><span>Lose belly fat</span></label>
+          <label class="chip"><input type="checkbox" name="change_goals" value="old_clothes" /><span>Fit into old clothes</span></label>
+          <label class="chip"><input type="checkbox" name="change_goals" value="more_energy" /><span>More energy</span></label>
+          <label class="chip"><input type="checkbox" name="change_goals" value="no_bloating" /><span>No bloating</span></label>
+          <label class="chip"><input type="checkbox" name="change_goals" value="better_digestion" /><span>Better digestion</span></label>
+          <label class="chip"><input type="checkbox" name="change_goals" value="improved_mood" /><span>Improved mood</span></label>
+          <label class="chip"><input type="checkbox" name="change_goals" value="better_sleep" /><span>Better sleep</span></label>
+          <label class="chip"><input type="checkbox" name="change_goals" value="toned_body" /><span>Toned body</span></label>
+          <label class="chip"><input type="checkbox" name="change_goals" value="hair_skin" /><span>Stronger hair &amp; skin</span></label>
+          <label class="chip"><input type="checkbox" name="change_goals" value="health_condition" /><span>Manage a health condition</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Past Diet Experience <span class="req">*</span></label>
+        <select name="past_diet" class="field-select" required>
+          <option value="">Select...</option>
+          <option>Never tried a structured diet</option>
+          <option>Tried 1–2 times</option>
+          <option>Tried multiple times</option>
+          <option>Currently on a diet plan</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Plan Structure Preference <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="plan_structure" value="macro" required /><span>Macro-based</span></label>
+          <label class="chip"><input type="radio" name="plan_structure" value="micro" /><span>Micro-nutrient-based</span></label>
+          <label class="chip"><input type="radio" name="plan_structure" value="option" /><span>Option-based</span></label>
+          <label class="chip"><input type="radio" name="plan_structure" value="themed" /><span>Themed diet</span></label>
+          <label class="chip"><input type="radio" name="plan_structure" value="fixed" /><span>Fixed plan</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Follow-up Preference <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="followup" value="daily" required /><span>Daily check-ins</span></label>
+          <label class="chip"><input type="radio" name="followup" value="weekly" /><span>Weekly reviews</span></label>
+          <label class="chip"><input type="radio" name="followup" value="biweekly" /><span>Bi-weekly</span></label>
+          <label class="chip"><input type="radio" name="followup" value="minimal" /><span>Minimal</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Anything else you'd like us to know? <span class="req">*</span></label>
+        <textarea name="additional_context" class="field-textarea" placeholder="Please share any additional context" rows="3" required></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">What would make the first 30 days feel worth it? <span class="req">*</span></label>
+        <textarea name="success_definition" class="field-textarea" placeholder="Please share what success looks like for you" rows="3" required></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Workout Background <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="workout_bg" value="not_done" required /><span>Have not done, open to do</span></label>
+          <label class="chip"><input type="radio" name="workout_bg" value="not_consistent" /><span>Doing, not consistent</span></label>
+          <label class="chip"><input type="radio" name="workout_bg" value="regular_gym" /><span>Regular at gym</span></label>
+          <label class="chip"><input type="radio" name="workout_bg" value="cant_do" /><span>Can't do at all</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Activity Type Preference <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="activity_pref" value="walking" /><span>🚶 Walking</span></label>
+          <label class="chip"><input type="checkbox" name="activity_pref" value="yoga" /><span>🧘 Yoga</span></label>
+          <label class="chip"><input type="checkbox" name="activity_pref" value="strength" /><span>🏋️ Strength</span></label>
+          <label class="chip"><input type="checkbox" name="activity_pref" value="cardio" /><span>🏃 Cardio</span></label>
+          <label class="chip"><input type="checkbox" name="activity_pref" value="breathwork" /><span>🌬️ Breathwork</span></label>
+          <label class="chip"><input type="checkbox" name="activity_pref" value="dance" /><span>💃 Dance</span></label>
+          <label class="chip"><input type="checkbox" name="activity_pref" value="swimming" /><span>🏊 Swimming</span></label>
+          <label class="chip"><input type="checkbox" name="activity_pref" value="sports" /><span>⚽ Sports</span></label>
+          <label class="chip"><input type="checkbox" name="activity_pref" value="none" /><span>None currently</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 9: SLEEP ========== -->
+    <div class="form-section" data-step="8">
+      <div class="section-header">
+        <div class="section-label-small">SECTION 9 OF 9</div>
+        <h2 class="section-title">Daily Activity &amp; Sleep</h2>
+        <p class="section-subtitle">Sleep and daily patterns directly affect weight and hormones.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Sleep Duration <span class="req">*</span></label>
+        <select name="sleep_duration" class="field-select" required>
+          <option value="">Select...</option>
+          <option>Less than 4 hrs</option>
+          <option>4–5 hrs</option>
+          <option>5–6 hrs</option>
+          <option>6–7 hrs</option>
+          <option>7–8 hrs</option>
+          <option>More than 8 hrs</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Sleep Quality <span class="req">*</span></label>
+        <select name="sleep_quality" class="field-select" required>
+          <option value="">Select...</option>
+          <option>Excellent</option>
+          <option>Good</option>
+          <option>Fair</option>
+          <option>Poor — hard to fall or stay asleep</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Wearable or Health App Usage <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="wearable" value="none" /><span>None</span></label>
+          <label class="chip"><input type="checkbox" name="wearable" value="apple_health" /><span>🍎 Apple Health</span></label>
+          <label class="chip"><input type="checkbox" name="wearable" value="google_fit" /><span>Google Fit</span></label>
+          <label class="chip"><input type="checkbox" name="wearable" value="fitbit" /><span>Fitbit</span></label>
+          <label class="chip"><input type="checkbox" name="wearable" value="mfp" /><span>MyFitnessPal</span></label>
+          <label class="chip"><input type="checkbox" name="wearable" value="garmin" /><span>Garmin</span></label>
+          <label class="chip"><input type="checkbox" name="wearable" value="samsung" /><span>Samsung Health</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 10: MENTAL ========== -->
+    <div class="form-section" data-step="9">
+      <div class="section-header">
+        <div class="section-label-small">SECTION 10 OF 9</div>
+        <h2 class="section-title">Mental Well-being</h2>
+        <p class="section-subtitle">A safe, private space — handled only by our psychologist.</p>
+      </div>
+
+      <div class="confidential-banner">
+        <span>🔒</span>
+        <div>
+          <strong>Confidential.</strong> Your answers here are NOT shared with dietitians or coaches. Only our licensed psychologist has access to this section.
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>As part of your holistic Femly program, you will be receiving Mental Health &amp; Wellness sessions</strong> — led by our licensed psychologist. Sustainable health is not just about food and exercise. It is about thoughts, emotions, habits, stress, and the patterns that shape your behaviour every day.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Would you be interested in... <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="mental_interest" value="individual" required /><span>1-on-1 Sessions (45 min)</span></label>
+          <label class="chip"><input type="radio" name="mental_interest" value="group" /><span>Group Workshops (60 min)</span></label>
+          <label class="chip"><input type="radio" name="mental_interest" value="both" /><span>Both</span></label>
+          <label class="chip"><input type="radio" name="mental_interest" value="not_sure" /><span>Not sure yet</span></label>
+          <label class="chip"><input type="radio" name="mental_interest" value="no" /><span>Not interested</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">How would you describe your current emotional well-being? <span class="req">*</span></label>
+        <div class="scale-group emoji-scale">
+          <label class="scale-item"><input type="radio" name="emotional_state" value="1" required /><span class="scale-num">😔</span><span class="scale-desc">Struggling a lot</span></label>
+          <label class="scale-item"><input type="radio" name="emotional_state" value="2" /><span class="scale-num">😟</span><span class="scale-desc">Struggling a little</span></label>
+          <label class="scale-item"><input type="radio" name="emotional_state" value="3" /><span class="scale-num">😐</span><span class="scale-desc">Managing okay</span></label>
+          <label class="scale-item"><input type="radio" name="emotional_state" value="4" /><span class="scale-num">🙂</span><span class="scale-desc">Doing well</span></label>
+          <label class="scale-item"><input type="radio" name="emotional_state" value="5" /><span class="scale-num">😊</span><span class="scale-desc">Thriving</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Do you wish to have a safe space to talk openly? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="safe_space" value="yes" required /><span>Yes</span></label>
+          <label class="chip"><input type="radio" name="safe_space" value="no" /><span>No</span></label>
+          <label class="chip"><input type="radio" name="safe_space" value="maybe" /><span>Maybe</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Lately, have you felt overwhelmed and found it difficult to relax? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="overwhelmed" value="yes" required /><span>Yes</span></label>
+          <label class="chip"><input type="radio" name="overwhelmed" value="no" /><span>No</span></label>
+          <label class="chip"><input type="radio" name="overwhelmed" value="maybe" /><span>Maybe / Sometimes</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Do you feel irritable or get upset easily? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="irritable" value="yes" required /><span>Yes</span></label>
+          <label class="chip"><input type="radio" name="irritable" value="no" /><span>No</span></label>
+          <label class="chip"><input type="radio" name="irritable" value="maybe" /><span>Maybe / Sometimes</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Over the past week — overall MOOD rating <span class="req">*</span></label>
+        <div class="scale-group">
+          <label class="scale-item"><input type="radio" name="mood_rating" value="1" required /><span class="scale-num">1</span><span class="scale-desc">Very low</span></label>
+          <label class="scale-item"><input type="radio" name="mood_rating" value="2" /><span class="scale-num">2</span><span class="scale-desc">Low</span></label>
+          <label class="scale-item"><input type="radio" name="mood_rating" value="3" /><span class="scale-num">3</span><span class="scale-desc">Neutral</span></label>
+          <label class="scale-item"><input type="radio" name="mood_rating" value="4" /><span class="scale-num">4</span><span class="scale-desc">Good</span></label>
+          <label class="scale-item"><input type="radio" name="mood_rating" value="5" /><span class="scale-num">5</span><span class="scale-desc">Very good</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Over the past week — STRESS levels <span class="req">*</span></label>
+        <div class="scale-group">
+          <label class="scale-item"><input type="radio" name="stress_rating" value="1" required /><span class="scale-num">1</span><span class="scale-desc">Very low</span></label>
+          <label class="scale-item"><input type="radio" name="stress_rating" value="2" /><span class="scale-num">2</span><span class="scale-desc">Mild</span></label>
+          <label class="scale-item"><input type="radio" name="stress_rating" value="3" /><span class="scale-num">3</span><span class="scale-desc">Moderate</span></label>
+          <label class="scale-item"><input type="radio" name="stress_rating" value="4" /><span class="scale-num">4</span><span class="scale-desc">High</span></label>
+          <label class="scale-item"><input type="radio" name="stress_rating" value="5" /><span class="scale-num">5</span><span class="scale-desc">Very high</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Areas you currently struggle with <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="struggles" value="none" /><span>None</span></label>
+          <label class="chip"><input type="checkbox" name="struggles" value="anxiety" /><span>Anxiety</span></label>
+          <label class="chip"><input type="checkbox" name="struggles" value="depression" /><span>Depression</span></label>
+          <label class="chip"><input type="checkbox" name="struggles" value="stress" /><span>Stress</span></label>
+          <label class="chip"><input type="checkbox" name="struggles" value="sleep_issues" /><span>Sleep issues</span></label>
+          <label class="chip"><input type="checkbox" name="struggles" value="relationship" /><span>Relationship issues</span></label>
+          <label class="chip"><input type="checkbox" name="struggles" value="work_life" /><span>Work-life balance</span></label>
+          <label class="chip"><input type="checkbox" name="struggles" value="body_image" /><span>Body image</span></label>
+          <label class="chip"><input type="checkbox" name="struggles" value="grief" /><span>Grief</span></label>
+          <label class="chip"><input type="checkbox" name="struggles" value="other" class="trigger-other" data-target="strugglesOther" /><span>Other</span></label>
+        </div>
+        <div class="specify-row hidden" id="strugglesOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="struggles_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">What would you like to focus on in your mental health session? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="mh_focus" value="relationships" /><span>Relationships</span></label>
+          <label class="chip"><input type="checkbox" name="mh_focus" value="family" /><span>Family</span></label>
+          <label class="chip"><input type="checkbox" name="mh_focus" value="career" /><span>Career</span></label>
+          <label class="chip"><input type="checkbox" name="mh_focus" value="stress" /><span>Stress</span></label>
+          <label class="chip"><input type="checkbox" name="mh_focus" value="self_image" /><span>Self-image</span></label>
+          <label class="chip"><input type="checkbox" name="mh_focus" value="confidence" /><span>Confidence</span></label>
+          <label class="chip"><input type="checkbox" name="mh_focus" value="health" /><span>Health</span></label>
+          <label class="chip"><input type="checkbox" name="mh_focus" value="other" class="trigger-other" data-target="mhFocusOther" /><span>Other</span></label>
+        </div>
+        <div class="specify-row hidden" id="mhFocusOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="mh_focus_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Major life changes in the past year <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="life_changes" value="none" /><span>None</span></label>
+          <label class="chip"><input type="checkbox" name="life_changes" value="job_change" /><span>Job change</span></label>
+          <label class="chip"><input type="checkbox" name="life_changes" value="relationship" /><span>Relationship change</span></label>
+          <label class="chip"><input type="checkbox" name="life_changes" value="loss" /><span>Loss</span></label>
+          <label class="chip"><input type="checkbox" name="life_changes" value="health_issue" /><span>Health issue</span></label>
+          <label class="chip"><input type="checkbox" name="life_changes" value="relocation" /><span>Relocation</span></label>
+          <label class="chip"><input type="checkbox" name="life_changes" value="marriage" /><span>Marriage</span></label>
+          <label class="chip"><input type="checkbox" name="life_changes" value="pregnancy" /><span>Pregnancy</span></label>
+          <label class="chip"><input type="checkbox" name="life_changes" value="postpartum" /><span>Postpartum</span></label>
+          <label class="chip"><input type="checkbox" name="life_changes" value="other" class="trigger-other" data-target="lifeChangesOther" /><span>Other</span></label>
+        </div>
+        <div class="specify-row hidden" id="lifeChangesOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="life_changes_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 11: WORKOUT ========== -->
+    <div class="form-section" data-step="10">
+      <div class="section-header">
+        <div class="section-label-small">SECTION 11 OF 9</div>
+        <h2 class="section-title">Workout &amp; Physical Activity</h2>
+        <p class="section-subtitle">For your workout coach to design the right sessions.</p>
+      </div>
+
+      <div class="info-banner">
+        <p>Diet manages calorie intake, but physical activity is what makes results sustainable.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Current Activity Level <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="activity_level" value="sedentary" required /><span>Sedentary</span></label>
+          <label class="chip"><input type="radio" name="activity_level" value="lightly" /><span>Lightly Active</span></label>
+          <label class="chip"><input type="radio" name="activity_level" value="moderately" /><span>Moderately Active</span></label>
+          <label class="chip"><input type="radio" name="activity_level" value="very" /><span>Very Active</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Any injuries or physical limitations? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="injuries" value="none" required /><span>No limitations</span></label>
+          <label class="chip"><input type="radio" name="injuries" value="yes" /><span>Yes, I have some</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">What would you prefer? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="workout_pref" value="yoga" required /><span>🧘 Yoga</span></label>
+          <label class="chip"><input type="radio" name="workout_pref" value="workout" /><span>🏋️ Workout</span></label>
+          <label class="chip"><input type="radio" name="workout_pref" value="both" /><span>💪 Both</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Will you be attending sessions regularly? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="session_attendance" value="yes" required /><span>Yes, definitely</span></label>
+          <label class="chip"><input type="radio" name="session_attendance" value="sometimes" /><span>Sometimes</span></label>
+          <label class="chip"><input type="radio" name="session_attendance" value="already_gym" /><span>Already doing gym</span></label>
+          <label class="chip"><input type="radio" name="session_attendance" value="no" /><span>Not at all</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Preferred Workout time slots <span class="req">*</span></label>
+        <div class="timeslot-group">
+          <div class="timeslot-category">
+            <div class="timeslot-label">🏋️ Workout</div>
+            <div class="chip-group">
+              <label class="chip"><input type="checkbox" name="workout_slots" value="6am" /><span>6 AM</span></label>
+              <label class="chip"><input type="checkbox" name="workout_slots" value="7am" /><span>7 AM</span></label>
+              <label class="chip"><input type="checkbox" name="workout_slots" value="8am" /><span>8 AM</span></label>
+              <label class="chip"><input type="checkbox" name="workout_slots" value="9am" /><span>9 AM</span></label>
+              <label class="chip"><input type="checkbox" name="workout_slots" value="4pm" /><span>4 PM</span></label>
+              <label class="chip"><input type="checkbox" name="workout_slots" value="5pm" /><span>5 PM</span></label>
+              <label class="chip"><input type="checkbox" name="workout_slots" value="6pm" /><span>6 PM</span></label>
+              <label class="chip"><input type="checkbox" name="workout_slots" value="7pm" /><span>7 PM</span></label>
+              <label class="chip"><input type="checkbox" name="workout_slots" value="8pm" /><span>8 PM</span></label>
+            </div>
+          </div>
+          <div class="timeslot-category">
+            <div class="timeslot-label">🧘 Yoga</div>
+            <div class="chip-group">
+              <label class="chip"><input type="checkbox" name="yoga_slots" value="7am" /><span>7 AM</span></label>
+              <label class="chip"><input type="checkbox" name="yoga_slots" value="7pm" /><span>7 PM</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Do you experience low energy, stiffness, or lack of motivation? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="low_energy" value="yes" required /><span>Yes</span></label>
+          <label class="chip"><input type="radio" name="low_energy" value="no" /><span>No</span></label>
+          <label class="chip"><input type="radio" name="low_energy" value="sometimes" /><span>Sometimes</span></label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Specific body area to focus on <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="body_focus" value="upper_body" /><span>Upper Body</span></label>
+          <label class="chip"><input type="checkbox" name="body_focus" value="lower_body" /><span>Lower Body</span></label>
+          <label class="chip"><input type="checkbox" name="body_focus" value="arms" /><span>Arms</span></label>
+          <label class="chip"><input type="checkbox" name="body_focus" value="belly" /><span>Belly</span></label>
+          <label class="chip"><input type="checkbox" name="body_focus" value="back" /><span>Back</span></label>
+          <label class="chip"><input type="checkbox" name="body_focus" value="overall" /><span>Overall</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 12: PHOTOS ========== -->
+    <div class="form-section" data-step="11">
+      <div class="section-header">
+        <div class="section-label-small">SECTION 12 OF 9</div>
+        <h2 class="section-title">Progress Photos &amp; Closing</h2>
+        <p class="section-subtitle">Photos help us track your transformation accurately.</p>
+      </div>
+
+      <div class="photo-instructions">
+        <div class="photo-inst-title">📸 Photo Instructions</div>
+        <ul>
+          <li>✅ Stand against a <strong>clear background / wall</strong></li>
+          <li>✅ Wear a <strong>fitted T-shirt and pyjama / shorts</strong></li>
+          <li>✅ Stand straight with arms slightly away from body</li>
+          <li>✅ Take in good natural light</li>
+          <li>❌ <strong>Avoid black clothing</strong></li>
+          <li>❌ No mirror selfies</li>
+        </ul>
+      </div>
+
+      <div class="photo-upload-grid">
+        <div class="photo-upload-card">
+          <label class="photo-upload-label" for="photoFront">
+            <div class="photo-icon">🧍</div>
+            <div class="photo-name">Front</div>
+            <div class="photo-desc">Face the camera directly</div>
+            <input type="file" id="photoFront" name="photo_front" accept="image/*" class="file-hidden" />
+            <div class="photo-preview" id="photoFrontPreview"></div>
+          </label>
+          <div class="photo-req">Front View <span class="req">*</span></div>
+        </div>
+        <div class="photo-upload-card">
+          <label class="photo-upload-label" for="photoBack">
+            <div class="photo-icon">🚶</div>
+            <div class="photo-name">Back</div>
+            <div class="photo-desc">Turn fully away from camera</div>
+            <input type="file" id="photoBack" name="photo_back" accept="image/*" class="file-hidden" />
+            <div class="photo-preview" id="photoBackPreview"></div>
+          </label>
+          <div class="photo-req">Back View <span class="req">*</span></div>
+        </div>
+        <div class="photo-upload-card">
+          <label class="photo-upload-label" for="photoLeft">
+            <div class="photo-icon">👤</div>
+            <div class="photo-name">Left Side</div>
+            <div class="photo-desc"></div>
+            <input type="file" id="photoLeft" name="photo_left" accept="image/*" class="file-hidden" />
+            <div class="photo-preview" id="photoLeftPreview"></div>
+          </label>
+          <div class="photo-req">Left Side View <span class="req">*</span></div>
+        </div>
+        <div class="photo-upload-card">
+          <label class="photo-upload-label" for="photoRight">
+            <div class="photo-icon">👤</div>
+            <div class="photo-name">Right Side</div>
+            <div class="photo-desc"></div>
+            <input type="file" id="photoRight" name="photo_right" accept="image/*" class="file-hidden" />
+            <div class="photo-preview" id="photoRightPreview"></div>
+          </label>
+          <div class="photo-req">Right Side View <span class="req">*</span></div>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-top:28px">
+        <label class="field-label">How did you hear about us? <span class="req">*</span></label>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="referral_source" value="instagram" required /><span>📸 Instagram</span></label>
+          <label class="chip"><input type="radio" name="referral_source" value="google" /><span>🔍 Google</span></label>
+          <label class="chip"><input type="radio" name="referral_source" value="friend" /><span>🤝 Friend</span></label>
+          <label class="chip"><input type="radio" name="referral_source" value="youtube" /><span>▶️ YouTube</span></label>
+          <label class="chip"><input type="radio" name="referral_source" value="email" /><span>📧 Email</span></label>
+          <label class="chip"><input type="radio" name="referral_source" value="ad" /><span>📢 Ad</span></label>
+          <label class="chip"><input type="radio" name="referral_source" value="doctor" /><span>🩺 Doctor</span></label>
+          <label class="chip"><input type="radio" name="referral_source" value="other" class="trigger-other" data-target="referralOther" /><span>Other</span></label>
+        </div>
+        <div class="specify-row hidden" id="referralOther">
+          <span class="specify-arrow">↳</span>
+          <input type="text" name="referral_other" class="field-input" placeholder="Please specify:" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="checkbox-consent">
+          <input type="checkbox" name="consent" id="consentCheck" required />
+          <span>I agree to the <a href="https://elitedietcare.com/privacy-policy/" target="_blank">Terms &amp; Conditions</a> and consent to sharing this data with my elite diet care health team.</span>
+        </label>
+        <span class="field-error" id="consentError">Please accept the terms to continue</span>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        Submit My Health Profile
+      </button>
+      <p class="submit-note">Your data is encrypted and handled in accordance with elite diet care's privacy policy.</p>
+    </div>
+
+    <!-- FORM NAVIGATION -->
+    <div class="form-nav">
+      <div class="nav-left">
+        <button type="button" class="nav-back-btn hidden" id="backBtn">← Back</button>
+      </div>
+      <div class="nav-right">
+        <div class="sections-remaining" id="sectionsRemaining">11 sections remaining</div>
+        <button type="button" class="nav-continue-btn" id="continueBtn">Continue →</button>
+      </div>
+    </div>
+
+  </form>
+
+  <!-- DRAFT CONFIRMATION MODAL -->
+  <div class="modal-overlay hidden" id="draftModal">
+    <div class="modal-card">
+      <h3>Draft saved</h3>
+      <p>Your draft have been saved.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="draftModalOk">OK</button>
+        <button type="button" class="btn" id="draftModalClose">Keep editing</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THANK YOU SCREEN -->
+<div class="thankyou-screen hidden" id="thankyouScreen">
+  <div class="thankyou-inner">
+    <div class="thankyou-icon">🌸</div>
+    <h2 class="thankyou-title">You're all set!</h2>
+    <p class="thankyou-body">
+      Your health profile has been successfully submitted to the elite diet care team.<br /><br />
+      Your assigned dietitian will call you at your <strong>scheduled consultation time</strong>.<br /><br />
+      In the meantime, if you have any concerns or questions, please feel free to contact us at <strong>support@elitedietcare.com</strong>.
+    </p>
+    <p class="thankyou-note"><em>Thank you for trusting elite diet care with your health journey.</em></p>
+    <div class="thankyou-ref">
+      <span class="ref-label">Reference ID:</span>
+      <span class="ref-id" id="referenceId"></span>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
